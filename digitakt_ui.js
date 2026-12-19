@@ -115,14 +115,25 @@ function paint() {
     mgraphics.move_to(122, 15);
     mgraphics.show_text(sStr);
 
-    // BPM + Sync badge
+    // BPM + clickable INT/SYNC pill button
     setColor(COL_WHITE);
-    mgraphics.move_to(w - 92, 15);
+    mgraphics.move_to(w - 102, 15);
     mgraphics.show_text(data.bpm + " BPM");
 
-    setColor(data.sync ? COL_CYAN : COL_DIM);
-    mgraphics.move_to(w - 42, 15);
-    mgraphics.show_text(data.sync ? "SYNC" : "INT");
+    var sx = w - 54, sy = 4.5, sw = 35, sh = 15;
+    setColor(data.sync ? [0.08, 0.28, 0.34, 1.0] : [0.145, 0.152, 0.175, 1.0]);
+    roundRect(sx, sy, sw, sh, 2.5);
+    mgraphics.fill();
+    setColor(data.sync ? COL_CYAN : [0.38, 0.41, 0.48, 1.0]);
+    mgraphics.set_line_width(data.sync ? 1.1 : 0.8);
+    roundRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1, 2.5);
+    mgraphics.stroke();
+    setColor(data.sync ? COL_CYAN : COL_WHITE);
+    mgraphics.set_font_size(7.8);
+    var syncLbl = data.sync ? "SYNC" : "INT";
+    var syncTm = mgraphics.text_measure(syncLbl);
+    mgraphics.move_to(sx + (sw - syncTm[0]) * 0.5, 14.8);
+    mgraphics.show_text(syncLbl);
 
     // Run dot
     setColor(data.run ? COL_GREEN : [0.28, 0.30, 0.34, 1]);
@@ -434,9 +445,9 @@ function hitParamCell(mx, my) {
 }
 
 function onclick(mx, my, but, cmd, shift, caps, opt, ctrl) {
-    // Header sync badge click
+    // Header INT/SYNC button click
     var w = box.rect[2] - box.rect[0];
-    if (my < 22 && mx > w - 48) {
+    if (my < 23 && mx >= w - 56 && mx <= w - 16) {
         outlet(0, "toggle_sync");
         return;
     }

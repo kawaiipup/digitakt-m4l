@@ -17,7 +17,7 @@ A self-contained **8-track sampler, 64-step Elektron-style sequencer, P-lock eng
 1. Keep `DigiM4L.amxd` and all four `.js` files together in the same folder.
 2. Drag **`DigiM4L.amxd`** onto a MIDI track in Ableton Live (Live 10 / 11 / 12, Max 8 / 9).
 3. On load, DigiM4L synthesizes a punchy **8-sound starter kit** (`BD`, `SD`, `CP`, `CH`, `OH`, `RS`, `CB`, `BS`) and loads **3 demo patterns (`A01`–`A03`)**.
-4. Click **PLAY** in the device toolbar (or click **SYNC** in the OLED header to follow Ableton Live's transport & BPM).
+4. Click **PLAY** in the device toolbar (or click the **INT** button in the top-right corner of the OLED header to toggle **SYNC** and follow Ableton Live's transport & BPM).
 5. *(Optional)* To turn DigiM4L into a single standalone `.amxd` you can move anywhere, click the **Edit in Max** button and click the **Freeze** snowflake icon in the Max toolbar, then save.
 
 ## Key Features
